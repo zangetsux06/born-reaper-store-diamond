@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand palette tuned to the Born Reaper logo (dark, white/gray, gold) */
+    --background: 220 12% 4%; /* very dark charcoal */
+    --foreground: 210 10% 98%; /* near white for text */
+
+    --card: 220 12% 8%;
+    --card-foreground: 210 10% 98%;
+
+    --popover: 220 12% 8%;
+    --popover-foreground: 210 10% 98%;
+
+    /* Gold / yellow (logo beak) */
+    --primary: 45 95% 55%;
+    --primary-foreground: 220 12% 4%;
+
+    /* Soft light gray / silver for secondary accents */
+    --secondary: 210 6% 80%;
+    --secondary-foreground: 220 12% 4%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 45 95% 45%;
+    --accent-foreground: 210 10% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 17%;
+    --ring: 45 95% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom gaming colors */
+    --glow-primary: 45 95% 55%;
+    --glow-secondary: 210 6% 80%;
+    --gradient-start: 45 95% 55%;
+    --gradient-end: 210 6% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: "Inter", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Orbitron", sans-serif;
+  }
+}
+
+@layer components {
+  .gaming-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--accent)) 100%
+    );
+  }
+
+  .gaming-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3),
+      0 0 40px hsl(var(--primary) / 0.1);
+  }
+
+  .gaming-glow-gold {
+    box-shadow: 0 0 20px hsl(var(--secondary) / 0.3),
+      0 0 40px hsl(var(--secondary) / 0.1);
+  }
+
+  .text-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--secondary)) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-gaming {
+    @apply bg-card border border-border rounded-xl p-6 transition-all duration-300;
+  }
+
+  .card-gaming:hover {
+    @apply border-primary/50;
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.2);
+  }
+
+  .btn-gaming {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--accent)) 100%
+    );
+    color: hsl(var(--foreground));
+  }
+
+  .btn-gaming:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px hsl(var(--primary) / 0.4);
+  }
+
+  .input-gaming {
+    @apply w-full bg-muted border border-border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--primary) / 0.6);
+    }
+  }
+}
